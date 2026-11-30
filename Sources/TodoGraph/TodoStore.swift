@@ -2,7 +2,7 @@ import Foundation
 import Combine
 
 /// 1件のTodo
-struct TodoItem: Identifiable, Codable, Equatable {
+struct TodoItem: Identifiable, Codable, Hashable {
     var id: UUID = UUID()
     var title: String
     var createdAt: Date = Date()

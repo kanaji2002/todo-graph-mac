@@ -1,9 +1,40 @@
 # TodoGraph for macOS
 
+<p align="center">
+  <img src="docs/screenshot.jpg" alt="TodoGraph widget on the macOS desktop" width="380">
+</p>
+
+## What is this?
+
+**TodoGraph** is a lightweight to-do list that lives right on your Mac desktop, like a widget.
+It keeps all the basics of a normal to-do app, and adds one thing most of them lack:
+**it shows how many tasks you actually finished — today, and over the past week.**
+
+- **Today's progress at a glance** – the header shows the number of remaining tasks on the left and the number of tasks you completed today on the right (big green number), with a progress bar for the day.
+- **7-day history chart** – below the list, a bar chart shows how many tasks you completed on each of the last 7 days (today in green), along with the weekly total and daily average.
+- **Simple to-do management** – add a task with Enter, click the circle to complete it, double-click to rename, hover (or right-click) to delete.
+- **Daily reset, permanent history** – tasks you finished today are listed under "今日完了" (Done today) and drop off the list automatically when the date changes, but they keep counting in the chart. Removing a completed task from the list does not erase it from your stats.
+- **Stays on the desktop** – the widget sits behind your other windows on every Space, has no Dock icon, and can be moved and resized freely. A menu-bar icon (with today's count) lets you hide/show it, pin it on top, reset its position, launch it at login, or open the data file.
+- **Plain JSON storage** – all data is saved locally to `~/Library/Application Support/TodoGraph/todos.json`. No account, no cloud.
+
+Built with SwiftUI + Swift Charts. Requires macOS 13 Ventura or later.
+
+```bash
+git clone https://github.com/kanaji2002/todo-graph-mac.git
+cd todo-graph-mac
+./build.sh install   # builds TodoGraph.app, copies it to /Applications and launches it
+```
+
+> The screenshot's past-week bars are sample data for illustration.
+
+---
+
+## 日本語
+
 Mac のデスクトップに常駐する Todo リストです。
 今日いくつ Todo を消化したかが一目でわかり、その下に過去7日間の消化数を棒グラフで表示します。
 
-## 機能
+### 機能
 
 - **Todo の基本操作**：追加（Enter）／完了・未完了の切り替え／ダブルクリックで編集／ホバーで削除（右クリックメニューも可）
 - **今日の消化数**：ヘッダー右側に大きく表示。進捗バー（完了 / 全体）付き。メニューバーのアイコン横にも表示
@@ -22,12 +53,12 @@ Mac のデスクトップに常駐する Todo リストです。
 
 ウィジェットの何もない部分をドラッグすると移動、端をドラッグするとサイズ変更できます。
 
-## 必要環境
+### 必要環境
 
 - macOS 13 Ventura 以降（Swift Charts を使用）
 - Xcode または Command Line Tools（`xcode-select --install`）
 
-## ビルドとインストール
+### ビルドとインストール
 
 ```bash
 git clone https://github.com/kanaji2002/todo-graph-mac.git
@@ -40,7 +71,7 @@ cd todo-graph-mac
 
 ログイン時に自動起動したい場合は、`/Applications` に入れたあとメニューバーの「ログイン時に起動」をオンにしてください。
 
-## データ
+### データ
 
 Todo は JSON で保存されます。
 
@@ -63,7 +94,7 @@ Todo は JSON で保存されます。
 - `completedAt`：完了日時（未完了なら項目なし）。グラフの集計に使います
 - `archived`：完了後にリストから外したもの（集計には含まれます）
 
-## 構成
+### 構成
 
 ```
 Package.swift

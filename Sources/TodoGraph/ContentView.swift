@@ -79,7 +79,8 @@ struct TodoListView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 2) {
+            // 完了状態が変わった行を確実に再描画するため、内容（id: \.self）で識別する
+            VStack(alignment: .leading, spacing: 2) {
                 if store.pending.isEmpty {
                     Text(store.completedTodayCount > 0 ? "すべて完了！お疲れさまでした 🎉" : "Todo はありません")
                         .font(.callout)
@@ -87,7 +88,7 @@ struct TodoListView: View {
                         .padding(.vertical, 8)
                         .padding(.horizontal, 8)
                 }
-                ForEach(store.pending) { item in
+                ForEach(store.pending, id: \.self) { item in
                     TodoRow(item: item)
                 }
 
@@ -98,7 +99,7 @@ struct TodoListView: View {
                         .foregroundStyle(.secondary)
                         .padding(.top, 10)
                         .padding(.horizontal, 8)
-                    ForEach(completed) { item in
+                    ForEach(completed, id: \.self) { item in
                         TodoRow(item: item)
                     }
                 }
