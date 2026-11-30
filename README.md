@@ -1,8 +1,6 @@
 # TodoGraph for macOS
 
-<p align="center">
-  <img src="docs/screenshot.jpg" alt="TodoGraph widget on the macOS desktop" width="380">
-</p>
+![TodoGraph — Get things done. See it every day.](docs/hero.png)
 
 ## What is this?
 
@@ -25,7 +23,11 @@ cd todo-graph-mac
 ./build.sh install   # builds TodoGraph.app, copies it to /Applications and launches it
 ```
 
-> The screenshot's past-week bars are sample data for illustration.
+<p align="center">
+  <img src="docs/widgets.png" alt="TodoGraph widgets: all done (left) and in progress (right)" width="560">
+</p>
+
+> The past-week bars in these images are sample data for illustration.
 
 ---
 
