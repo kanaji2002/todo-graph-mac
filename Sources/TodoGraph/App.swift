@@ -27,12 +27,14 @@ final class WidgetWindow: NSWindow {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let store = TodoStore()
+    private let pomodoro = PomodoroTimer()
+    private let finishVideo = FinishVideoPlayer()
     private var window: WidgetWindow!
     private var statusItem: NSStatusItem!
     private var cancellables = Set<AnyCancellable>()
 
     private let frameName = "TodoGraphWidget"
-    private let defaultSize = NSSize(width: 340, height: 620)
+    private let defaultSize = NSSize(width: 340, height: 700)
 
     private enum Keys {
         static let alwaysOnTop = "alwaysOnTop"
@@ -40,6 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupMainMenu()
+        setupPomodoro()
         setupWindow()
         setupStatusItem()
     }
@@ -62,7 +65,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         window.backgroundColor = .clear
         window.hasShadow = true
         window.isReleasedWhenClosed = false
-        window.minSize = NSSize(width: 280, height: 440)
+        window.minSize = NSSize(width: 320, height: 500)
         window.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenAuxiliary]
 
         // 背景：すりガラス + 角丸
@@ -72,7 +75,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         effect.state = .active
         effect.maskImage = Self.roundedMask(radius: 22)
 
-        let hosting = NSHostingView(rootView: ContentView().environmentObject(store))
+        let hosting = NSHostingView(
+            rootView: ContentView()
+                .environmentObject(store)
+                .environmentObject(pomodoro)
+        )
         hosting.sizingOptions = []
         hosting.translatesAutoresizingMaskIntoConstraints = false
         effect.addSubview(hosting)
@@ -129,6 +136,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         window.makeKey()
     }
 
+    // MARK: - Pomodoro
+
+    private func setupPomodoro() {
+        // 25分終了 → デスクトップ/todo-list-pic の動画を再生
+        pomodoro.onFocusFinished = { [weak self] in
+            self?.finishVideo.play()
+        }
+        // 5分終了 → 通知音だけ
+        pomodoro.onRestFinished = {
+            NSSound(named: "Glass")?.play()
+        }
+    }
+
     // MARK: - Menu bar
 
     private func setupStatusItem() {
@@ -146,10 +166,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in self?.updateStatusTitle() }
             .store(in: &cancellables)
+        // ポモドーロ実行中は残り時間も表示
+        pomodoro.$remaining.combineLatest(pomodoro.$isRunning)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.updateStatusTitle() }
+            .store(in: &cancellables)
     }
 
     private func updateStatusTitle() {
-        statusItem.button?.title = " \(store.completedTodayCount)"
+        var title = " \(store.completedTodayCount)"
+        if pomodoro.isRunning {
+            title += "  🍅 \(pomodoro.display)"
+        }
+        statusItem.button?.title = title
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -174,6 +203,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(login)
 
         menu.addItem(item("データ（JSON）をFinderで表示", #selector(revealData)))
+        menu.addItem(.separator())
+
+        let video = finishVideo.videoURL?.lastPathComponent ?? "見つかりません"
+        let videoInfo = NSMenuItem(title: "25分終了時の動画: \(video)", action: nil, keyEquivalent: "")
+        videoInfo.isEnabled = false
+        menu.addItem(videoInfo)
+        menu.addItem(item("終了時の動画を選択…", #selector(chooseVideo)))
+        menu.addItem(item("終了時の動画をテスト再生", #selector(testVideo)))
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "TodoGraph を終了", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
@@ -212,6 +249,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             alert.informativeText = "TodoGraph.app を /Applications に置いてから再度お試しください。\n\(error.localizedDescription)"
             alert.runModal()
         }
+    }
+
+    @objc private func chooseVideo() {
+        finishVideo.chooseVideo()
+    }
+
+    @objc private func testVideo() {
+        finishVideo.play()
     }
 
     @objc private func revealData() {

@@ -10,6 +10,7 @@ It keeps all the basics of a normal to-do app, and adds one thing most of them l
 
 - **Today's progress at a glance** – the header shows the number of remaining tasks on the left and the number of tasks you completed today on the right (big green number), with a progress bar for the day.
 - **7-day history chart** – below the list, a bar chart shows how many tasks you completed on each of the last 7 days (today in green), along with the weekly total and daily average.
+- **Pomodoro timer (25 / 5 min)** – a compact timer under the header with only two choices: 25 minutes to focus or 5 minutes to rest. When a 25-minute session ends, a video of your choice plays (by default the first video in `~/Desktop/todo-list-pic`), and the timer switches to the 5-minute break. The remaining time is also shown in the menu bar while it runs.
 - **Simple to-do management** – add a task with Enter, click the circle to complete it, double-click to rename, hover (or right-click) to delete.
 - **Daily reset, permanent history** – tasks you finished today are listed under "今日完了" (Done today) and drop off the list automatically when the date changes, but they keep counting in the chart. Removing a completed task from the list does not erase it from your stats.
 - **Stays on the desktop** – the widget sits behind your other windows on every Space, has no Dock icon, and can be moved and resized freely. A menu-bar icon (with today's count) lets you hide/show it, pin it on top, reset its position, launch it at login, or open the data file.
@@ -39,6 +40,10 @@ Mac のデスクトップに常駐する Todo リストです。
 ### 機能
 
 - **Todo の基本操作**：追加（Enter）／完了・未完了の切り替え／ダブルクリックで編集／ホバーで削除（右クリックメニューも可）
+- **ポモドーロタイマー**：ヘッダーの下に表示。選べるのは **25分（集中）と5分（休憩）のみ**。▶で開始／一時停止、↺でリセット
+  - 25分終わると `~/Desktop/todo-list-pic` の動画を再生（再生が終わると自動で閉じます）。その後、5分休憩が選ばれた状態になります（自動では始まりません）
+  - 5分終わると通知音が鳴り、25分が選ばれた状態に戻ります
+  - 実行中はメニューバーにも残り時間を表示
 - **今日の消化数**：ヘッダー右側に大きく表示。進捗バー（完了 / 全体）付き。メニューバーのアイコン横にも表示
 - **過去7日間のグラフ**：日ごとの消化数を棒グラフで表示（今日は緑）。合計・1日平均も表示
 - **デスクトップ常駐**：他のウィンドウの後ろ（デスクトップ上）に表示。全スペースに表示され、Dock には出ません
@@ -52,6 +57,17 @@ Mac のデスクトップに常駐する Todo リストです。
 - 位置とサイズのリセット
 - ログイン時に起動
 - データ（JSON）を Finder で表示
+- 25分終了時の動画を選択／テスト再生
+
+#### 25分終了時の動画について
+
+次の順に探して再生します。
+
+1. メニューの「終了時の動画を選択…」で選んだファイル
+2. `~/Desktop/todo-list-pic/F5539C43-8FFE-44E8-B5D6-204C93370445.MP4`
+3. `~/Desktop/todo-list-pic` 内の最初の動画（.mp4 / .mov / .m4v）
+
+初回はデスクトップフォルダへのアクセス許可を求められるので「許可」してください。
 
 ウィジェットの何もない部分をドラッグすると移動、端をドラッグするとサイズ変更できます。
 

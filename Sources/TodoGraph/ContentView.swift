@@ -8,6 +8,7 @@ struct ContentView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HeaderView()
+            PomodoroView()
             Divider()
             TodoListView()
                 .frame(maxHeight: .infinity, alignment: .top)

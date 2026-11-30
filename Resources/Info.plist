@@ -24,6 +24,8 @@
 	<string>13.0</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>ポモドーロ25分終了時に、デスクトップの todo-list-pic フォルダにある動画を再生するために使用します。</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 </dict>
